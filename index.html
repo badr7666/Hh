@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>استبيان</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <form class="card" novalidate>
+      <h1 class="title">استبيان</h1>
+
+      <!-- الاسم -->
+      <label class="field">
+        <span class="label">الاسم <b class="req">*</b></span>
+        <input
+          type="text"
+          name="name"
+          placeholder="اكتب هنا"
+          minlength="2"
+          maxlength="100"
+          required
+        />
+        <small class="hint">اسم مطلوب من 2 إلى 100 حرف.</small>
+      </label>
+
+      <!-- البريد -->
+      <label class="field">
+        <span class="label">البريد الإلكتروني <b class="req">*</b></span>
+        <input
+          type="email"
+          name="email"
+          inputmode="email"
+          placeholder="name@gmail.com"
+          required
+        />
+        <small class="hint">سنستخدمه للتواصل حول نتيجة الاستبيان.</small>
+      </label>
+
+      <!-- الهاتف + الرابط بجانبه -->
+      <div class="row-2">
+        <label class="field">
+          <span class="label">رقم الهاتف</span>
+          <input
+            type="tel"
+            name="phone"
+            inputmode="tel"
+            placeholder="05xxxxxxxx"
+            pattern="^[+0-9/\-\s]+$"
+            title="أرقام فقط ويمكن استخدام + أو 0 أو - أو /"
+          />
+          <small class="hint">أرقام فقط ويمكن + أو 0 أو - أو /</small>
+        </label>
+
+        <label class="field">
+          <span class="label">رابط (URL)</span>
+          <input
+            type="url"
+            name="website"
+            placeholder="ضع رابط موقع"
+            pattern="^https?://.+$"
+            title="يجب أن يبدأ بـ http:// أو https://"
+          />
+          <small class="hint">اختياري — يجب أن يبدأ بـ http:// أو https://</small>
+        </label>
+      </div>
+
+      <!-- القائمة (الموضوع) -->
+      <label class="field">
+        <span class="label">اختر موضوعًا</span>
+        <select name="topic" required>
+          <option value="" hidden selected>اختر موضوعًا</option>
+          <option value="satisfaction">رضا المستخدم</option>
+          <option value="quality">جودة الخدمة</option>
+          <option value="suggestions">اقتراحات التحسين</option>
+          <option value="other">أخرى</option>
+        </select>
+      </label>
+
+      <!-- الأزرار -->
+      <div class="actions">
+        <button type="submit" class="btn primary">ارسال الاجابات</button>
+        <button type="reset" class="btn ghost">مسح دخول</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // تحقّق سريع قبل الإرسال
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.querySelector(':invalid')?.focus();
+      }
+    });
+  </script>
+</body>
+</html>
